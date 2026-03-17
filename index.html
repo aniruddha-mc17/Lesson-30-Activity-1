@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation in JS</title>
+    <script>
+        function myfunction() {
+        var x = document.forms["myform"]["fname"].value;
+        var pattern = /^[A-Za-z]+$/
+        if(x==''){
+        alert("The name must be filled.");
+        return false;
+        }
+
+        else if (pattern.test(x)==false){
+        alert("The name can only contain alphabets.");
+        return false;
+        }
+
+        else document.write("Login Succesful!")
+        }
+    </script>
+</head>
+<body>
+    <form name="myform" onsubmit="myfunction()">
+        <label type="name" for="fname"> Enter Name here: </label>
+        <input type="text" name="fname">
+        <input type="submit" value="Submit">
+    </form>
+</body>
+</html>
